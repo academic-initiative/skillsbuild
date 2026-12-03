@@ -8,7 +8,7 @@ In this lab, you'll use IBM Bob to create a web application that displays player
 
 The goal of this lab is to show you how AI can help you build applications, even if you're not an expert programmer. You'll learn how to give clear instructions to IBM Bob, set boundaries for what you want, and use real player data to get accurate results. By the end of the lab, you'll have a working application where users can explore player information, see interesting insights, and view team formations.
 
-![Build a Football Player Dashboard with IBM Bob](./images/football-board.png)
+![Build a Football Player Dashboard with IBM Bob](./images/football-board.png "The image shows the final formation board in the application")
 
 ***
 
@@ -36,7 +36,7 @@ The application includes the following features:
 - A team formation view that displays players in their positions on the field
 - A clean, professional interface with multiple pages
 
-Throughout the lab, you'll guide IBM Bob with clear instructions and specific requirements. IBM Bob will help you build the application using modern web technologies (like ReactJS for the interface) without any prerequisite knowledge of coding. IBM Bob handles the technical details. You'll focus on what you want the application to do, and IBM Bob will create it for you.
+Throughout the lab, you'll guide IBM Bob with clear instructions and specific requirements. IBM Bob will help you build the application using modern web technologies (such as ReactJS for the interface) without any prerequisite knowledge of coding. IBM Bob handles the technical details. You'll focus on what you want the application to do, and IBM Bob will create it for you.
 
 This approach ensures that everything the application shows is accurate, easy to understand, and based on real player data.
 
@@ -121,7 +121,7 @@ IBM Bob has different modes for different tasks. Follow these steps to use *Agen
 1. Look for the Bob chat side panel.
 2. Select **Agent** mode.
 
-   ![IBM Bob panel](images/bob-panel.png)
+   ![IBM Bob panel](images/bob-panel.png "The image shows the IBM Bob panel with the mode selector displayed")
 
 You're now ready to start building with Bob!
 
@@ -152,10 +152,10 @@ Follow these steps to install the prerequisites:
    5. Explain each command briefly before running it.
    6. Ask for my confirmation before executing each command.
 
-   Note: On macOS, if tools like Homebrew are installed but not found in the default shell, try using interactive shell mode (e.g., `zsh -i -c 'command'`) to load the full environment profile.
+   Note: On macOS, if tools such as Homebrew are installed but not found in the default shell, try using interactive shell mode (e.g., `zsh -i -c 'command'`) to load the full environment profile.
    ```
 
-   ![Bob Prompt One](./images/bob-prompt-1.png)
+   ![Bob Prompt One](./images/bob-prompt-1.png "The image shows text of the prompt")
 
 3. Follow Bob's guidance to verify or install the required tools.
 
@@ -163,7 +163,7 @@ Follow these steps to install the prerequisites:
 
 The `template-carbon-react` is a pre-built starter project that includes everything you need to create a professional-looking web application. It comes with IBM's Carbon Design System, which provides ready-to-use buttons, menus, forms, and other visual elements that look polished and work well together. Think of it as a template that saves you from designing everything from scratch.
 
-Follow these steps to clone and open the start project:
+Follow these steps to clone and open the starter project:
 
 1. In IBM Bob, verify if the terminal panel is visible. If you don't see a terminal panel, click **Terminal > New Terminal**.
 
@@ -174,7 +174,7 @@ Follow these steps to clone and open the start project:
    cd template-carbon-react
    ```
 
-   ![Clone Repo](./images/clone-repo.png)
+   ![Clone Repo](./images/clone-repo.png "The image shows that the repository was successfully cloned")
 
 2. **Important:** In IBM Bob, click **File > Open Folder**, then open the `template-carbon-react` folder that you just cloned.
 
@@ -194,7 +194,7 @@ Follow these steps to clone and open the start project:
    └── package.json            ← Project dependencies
    ```
 
-**Note:** You'll create additional folders like `data/` and `scripts/` as you progress through the lab.
+**Note:** You'll create additional folders such as `data/` and `scripts/` as you progress through the lab.
 
 ### Task 1d: Install dependencies and start the app
 
@@ -210,7 +210,7 @@ Follow these steps to install yarn and start the application:
    - `yarn install` downloads all the code libraries your application needs (this may take a minute)
    - `yarn start:dev` starts your application so you can view it in a web browser
 
-   ![Install and Start](./images/install-and-start.png)
+   ![Install and start](./images/install-and-start.png "The image shows the environment was installed and started")
 
 
 2. Open a browser, and navigate to the following URL:
@@ -221,7 +221,7 @@ Follow these steps to install yarn and start the application:
 
    The Carbon React starter page displays.
 
-![Starter App](./images/app-home-initial.png)
+![Starter App](./images/app-home-initial.png "The image shows the starter Carbon React application")
 
 [Back to the top](#top)
 
@@ -249,13 +249,13 @@ An API key is like a password that lets your application access the player data 
 4. At the top of the page, next to *API key*, hover over the blurred API key.
 5. Copy this API key (you'll need it in the next steps).
 
-![API Key Location](./data_collect/data/images/three.png)
+![API Key Location](./data_collect/data/images/three.png "The image shows the API key location on the API-Football dashboard")
 
 #### Step 2b: Ask Bob to set up the environment
 
 Before using your API key in the application, you need to store it securely. Follow these steps to set up the following files:
 
-- **`.env` file** - A special file that stores sensitive information (like your API key) separately from your code
+- **`.env` file** - A special file that stores sensitive information (such as your API key) separately from your code
 - **`.gitignore`** - A file that tells Git which files to ignore when sharing code, so your API key stays private
 - **`dotenv` package** - A tool that helps your application read the API key from the `.env` file
 
@@ -281,7 +281,7 @@ Before using your API key in the application, you need to store it securely. Fol
 
    ```
 
-   ![Bob Creating .env File](./images/bob-prompt-2.png)
+   ![Bob Creating .env File](./images/bob-prompt-2.png "The image shows text of the prompt")
 
 1. Click **Approve once** when prompted by Bob to grant permissions and run command to complete the tasks.
 
@@ -313,7 +313,7 @@ The API requires authentication - that's why you set up the API key in Step 2a. 
    ```text
    Create a Node.js script at scripts/fetchPlayers.js that downloads Premier League player data from API-Football and saves it to my project.
 
-   Important Context: The free API-Football plan supports seasons 2022-2024. However, the 2024 season is currently in progress and doesn't have complete statistics or ratings for most players. You need to use the 2023 season (the most recent completed season) to get players with actual performance ratings. You use league ID 39 (Premier League) to filter for Premier League-specific statistics.
+   Important Context: The free API-Football plan supports seasons 2022-2024. However, the 2024 season is currently in progress and doesn't have complete statistics or ratings for most players. You need to use the 2024 season (the most recent completed season) to get players with actual performance ratings. You use league ID 39 (Premier League) to filter for Premier League-specific statistics.
 
    What the script should do:
    1. Create a folder called "src/data" if it doesn't exist yet (this is where you'll store the player information).
@@ -322,7 +322,7 @@ The API requires authentication - that's why you set up the API key in Step 2a. 
 
    3. Connect to API-Football at: https://v3.football.api-sports.io.
       - Use my API key to authenticate (send it in the header as 'x-apisports-key').
-      - Use Node.js's built-in fetch() function to make the requests.
+      - Use Node.js's built-in fetch() function to make the request.
 
    4. Download player data from several top Premier League teams for the 2023 season:
       - Critical: Query the API using team IDs (not league ID) with season 2023 because this returns players with complete game statistics and performance ratings. Querying by league alone or using 2024 season returns players without ratings.
@@ -338,7 +338,7 @@ The API requires authentication - that's why you set up the API key in Step 2a. 
       - Nationality (from player.nationality, save as citizenship)
       - Height (from player.height, convert to number by removing non-digit characters)
       - Current club name (from their Premier League statistics where league.id equals 39)
-      - Form rating (from their Premier League statistics where league.id equals 39 - the rating is typically found in the games object as a string like "7.279310", so use parseFloat() to convert it to a number)
+      - Form rating (from their Premier League statistics where league.id equals 39 - the rating is typically found in the games object as a string such as "7.279310", so use parseFloat() to convert it to a number)
    
       Note: Each player has statistics for multiple competitions (Premier League, Champions League, FA Cup, etc.). You must filter for the statistics entry where league.id equals 39 (Premier League) to get their Premier League-specific performance rating.
 
@@ -363,13 +363,13 @@ The API requires authentication - that's why you set up the API key in Step 2a. 
    4. Show me the output so I can verify the data was downloaded successfully.
    ```
 
-   ![Bob previewing the data](./images/bob-prompt-3.png)
+   ![Bob previewing the data](./images/bob-prompt-3.png "The image shows text of the prompt")
 
 1. Click **Approve once** when prompted by Bob to grant permissions and run command to complete the tasks.
 
    When the tasks are complete, you see a sample of a player record.
 
-   ![Bob showing the data](./images/bob-get-data.png)
+   ![Bob showing the data](./images/bob-get-data.png "The image shows the sample player record in Bob's response")
 
 ### Option B: Use backup data
 
@@ -399,7 +399,7 @@ In this task, you simplify the template app and create a dropdown component that
 
 ### Task 3a: Clean up the template
 
-The starter template you downloaded includes many features you don't need for this lab - like a complex navigation menu, extra pages, and styling files. Follow these steps to remove these unnecessary parts to create a clean, simple starting point for our player dashboard:
+The starter template you downloaded includes many features you don't need for this lab - such as a complex navigation menu, extra pages, and styling files. Follow these steps to remove these unnecessary parts to create a clean, simple starting point for our player dashboard:
 
 **What Bob will do:**
 - Remove extra folders and files that add complexity
@@ -484,11 +484,11 @@ Follow these steps to add the first interactive feature to your application - a 
    - A dropdown menu with player names
    - When you select a player, their name displays below the dropdown
 
-![Player Selector](./images/task-3.png)
+![Player Selector](./images/task-3.png "The image shows the player selector")
 
 #### Troubleshooting
 
-If you encounter any compilation errors after completing this task, you can ask Bob to help you reslve the issue. Two common issues are listed below, however, if you see a different error, then simply tell Bob about the ask error ask Bob to fix it.
+If you encounter any compilation errors after completing this task, you can ask Bob to help you reslve the issue. Two common issues are listed below, however. If you see a different error, then copy the full error message, including the file name and line number, into IBM Bob. Ask IBM Bob to explain the cause before proposing a change. Review the proposed change before approving it.
 
 **Issue 1: SASS compilation error**
 
@@ -558,7 +558,7 @@ Now that you can select a player, follow these steps to display their detailed i
         * Age
         * Nationality
         * Current club/team
-        * Form rating (show as "X / 10" format, like "7.5 / 10")
+        * Form rating (show as "X / 10" format, such as "7.5 / 10")
    
    2. Design requirements:
       - Use the Carbon Design System's card/tile component for a professional look
@@ -592,7 +592,7 @@ Now that you can select a player, follow these steps to display their detailed i
    4. Try selecting different players - the information should update.
    5. Check that missing information shows "—".
 
-![Statistics Panel](./images/task-4.png)
+![Statistics panel](./images/task-4.png "The image shows the statistics panel")
 
 [Back to the top](#top)
 
@@ -600,9 +600,9 @@ Now that you can select a player, follow these steps to display their detailed i
 
 <a name="task05"></a>
 
-## Task 5: Implement Grounded AI (The Most Important Lesson)
+## Task 5: Implement grounded AI
 
-**What you'll learn:** The difference between using external information sources (like Wikipedia) versus using only your own data. This teaches you a critical concept called "grounding."
+**What you'll learn:** The difference between using external information sources (such as Wikipedia) versus using only your own data. This teaches you a critical concept called "grounding."
 
 This is the most important task because it shows you why controlling your data sources matters.
 
@@ -644,13 +644,13 @@ First, follow these steps to create a feature that fetches player information fr
 
 ### Task 5b: Test the Wikipedia version
 
-Click on several players from your dataset and observe what happens. Try players like **V. van Dijk**, **Oscar Bobb**, **D. Rice**, **J. Maddison**, and a few others.
+Click on several players from your dataset and observe what happens. Try players such as **V. van Dijk**, **Oscar Bobb**, **D. Rice**, **J. Maddison**, and a few others.
 
 **What you'll likely see:**
 
 For most players:
 - "No information found" or error messages
-- This happens because Wikipedia doesn't recognize abbreviated names (like "V. van Dijk" instead of "Virgil van Dijk")
+- This happens because Wikipedia doesn't recognize abbreviated names (such as "V. van Dijk" instead of "Virgil van Dijk")
 
 For some players (if Wikipedia finds them):
 - Career achievements and trophies
@@ -743,7 +743,7 @@ Follow these steps to implement grounding:
 
 ### Task 5d: Test the same players again and compare
 
-Now click on the same players you tested before (like **V. van Dijk**, **Oscar Bobb**, **D. Rice**, **J. Maddison**) and observe the difference.
+Now click on the same players you tested before (such as **V. van Dijk**, **Oscar Bobb**, **D. Rice**, **J. Maddison**) and observe the difference.
 
 **What changed?**
 
@@ -781,7 +781,8 @@ Test a few more players to confirm the grounded approach works consistently:
 - ✅ Form rating is described in words based on the rating value
 - ✅ The transparency note displays: "This summary is based only on the loaded dataset."
 - ✅ Summary updates immediately when switching players
-![AI Summary Panel](./images/task-5.png)
+
+![AI Summary Panel](./images/task-5.png "The image shows the AI Summary Panel")
 
 ---
 
@@ -815,7 +816,7 @@ This lesson applies to any system where accuracy matters:
 
 **What this does:** This final task creates an interactive football field display that shows 11 randomly selected players positioned on a realistic football pitch using their actual photos. Users can click a button to generate different random team formations.
 
-![Formation Example](./images/formation-example.png)
+![Formation Example](./images/formation-example.png "The image shows an example of a football field formation team 2-4-4-1")
 
 ### Task 6a: Create the formation board display
 
@@ -986,7 +987,7 @@ Follow these steps to test the enhanced formation visualizer:
 5. Click the button several times to see different random team selections.
 6. Switch back and forth between the Player Browser and Team Formation pages using the navigation menu.
 
-![Formation Board](./images/football-board.png)
+![Formation Board](./images/football-board.png "The image shows the copleted 2-4-4-1 formation board")
 
 ### Why this task matters
 
@@ -1051,7 +1052,7 @@ Make the team generator smarter by selecting players based on their actual posit
 
 ### Challenge 7: Switch between different formations
 
-Add a dropdown to choose different team formations (like 4-4-2, 4-3-3, or 3-5-2) and see players arranged differently on the field.
+Add a dropdown to choose different team formations (such as 4-4-2, 4-3-3, or 3-5-2) and see players arranged differently on the field.
 
 **How to do it:** Ask Bob to create a formation selector that repositions players based on the chosen tactical setup.
 
@@ -1085,9 +1086,9 @@ In this lab, you used IBM Bob to create a Premier League player dashboard. You l
 
 **AI summaries should stick to the facts.** Player summaries that only use actual data from your dataset are more reliable and trustworthy than AI-generated content that might include made-up information. Always review what AI creates to ensure accuracy.
 
-**Complex designs need precise specifications.** Building detailed visual elements like the football pitch requires exact measurements, positioning details, and styling instructions to achieve professional-looking results.
+**Complex designs need precise specifications.** Building detailed visual elements such as the football pitch requires exact measurements, positioning details, and styling instructions to achieve professional-looking results.
 
-**Multiple pages improve user experience.** Organizing your application into separate pages (like Player Browser and Formation Board) with clear navigation makes it easier to use and more professional.
+**Multiple pages improve user experience.** Organizing your application into separate pages (such as Player Browser and Formation Board) with clear navigation makes it easier to use and more professional.
 
 ***
 
