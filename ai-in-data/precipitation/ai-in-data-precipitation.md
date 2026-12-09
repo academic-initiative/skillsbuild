@@ -116,7 +116,6 @@ Complete the prerequisite tasks of [Get started with IBM Bob](../../ai-in-sports
 
 ***
 
-<!--
 # Preview the tutorial
 
 Watch the following video to see a preview of the steps in this tutorial.
@@ -130,7 +129,6 @@ Watch the following video to see a preview of the steps in this tutorial.
 Right-click the link to view the [video transcript](ai-in-data-precipitation-video-transcript.md).
 
 ***
--->
 
 <a name="task01"></a>
 
