@@ -10,7 +10,7 @@ Transform enterprise sales records into a unified relational dataset and an exec
 
 You will merge multiple relational CSV exports (`ORDERS.csv`, `CUSTOMERS.csv`, and `SALES.csv`), sanitize sensitive customer data by stripping personally identifiable information (PII), calculate executive sales KPIs, and build rich data visualizations and real-time search tools.
 
-Along the way, you'll collaborate with IBM Bob to architect and implement an enterprise data workflow step by step, gaining hands-on experience with AI-assisted data pipeline development, relational data joining, client-side CSV parsing, and interactive web visualization.
+Along the way, you'll use IBM Bob to generate and refine a data pipeline and interactive dashboard. You'll define the requirements, review the generated output, and verify that it meets the intended business needs.
 
 In this lab, you build an application that joins orders with customer and sales representative directories, tracks revenue and freight metrics, visualizes performance across territories and sales teams, and delivers an interactive searchable order dashboard for operations leaders.
 
@@ -28,6 +28,7 @@ After completing this lab, you should be able to:
 - Use PapaParse to parse client-side CSV data in the browser without requiring a backend database server.
 - Construct interactive, responsive data visualizations using Chart.js to analyze order volume, sales rep rankings, and customer revenue.
 - Build real-time client-side search and filtering features across multi-column data tables.
+- Evaluate and refine AI-generated code by checking its output against technical requirements and expected results.
 
 ***
 
@@ -105,6 +106,25 @@ The following image shows the first 10 rows of the sales dataset:
 - `sales-orders-customers.csv`: Merged relational output (8,333 rows)
   - Combined schema containing 18 sanitized fields linking orders, customers, and sales representative metadata.
 
+### Keys and relationships
+
+Each file has a primary key that uniquely identifies its rows, and foreign keys that point to rows in another file.
+
+| File | Primary key | Foreign key(s) |
+| --- | --- | --- |
+| `ORDERS.csv` | `ORDER_ID` | `CUST_ID` (references `CUSTOMERS.csv`), `SALESREP_ID` (references `SALES.csv`) |
+| `CUSTOMERS.csv` | `CUST_ID` | `SALESREP_ID` (references `SALES.csv`) |
+| `SALES.csv` | `SALESREP_ID` | `MANAGER_ID` (references another `SALESREP_ID` in the same file) |
+
+The relationships work as follows:
+
+- **CUSTOMERS to ORDERS (one-to-many):** One customer can place many orders. `CUST_ID` in `ORDERS.csv` points back to the matching customer record, which supplies the customer name, location, email, and year-to-date sales.
+- **SALES to CUSTOMERS (one-to-many):** One sales representative manages many customers. `SALESREP_ID` in `CUSTOMERS.csv` identifies each customer's primary representative.
+- **SALES to ORDERS (one-to-many):** One sales representative handles many orders. `SALESREP_ID` in `ORDERS.csv` identifies the representative assigned to that order.
+
+The merge script uses `CUST_ID` to attach customer details to each order, and `SALESREP_ID` to attach the representative's name and territory. It looks up the representative using the customer's `SALESREP_ID` and falls back to the order's `SALESREP_ID` if the customer's value is missing.
+
+These relationships are required for the dashboard. `ORDERS.csv` alone contains only IDs, so the dashboard couldn't show customer names, locations, or representative names. Charts such as orders by sales rep, the unique customer and active sales rep KPIs, and the searchable orders table all depend on these joined fields. Without matching keys, those fields would be blank.
 
 ***
 
@@ -151,6 +171,8 @@ Watch the following video to see a preview of the steps in this tutorial.
 <p>Right-click the link to view the <a href="ai-in-data-sales-orders-video-transcript.md" target="_blank">video transcript</a>.</p>
 
 ***
+
+**Caution:** Use only the provided lab dataset. Do not submit real customer records, payment information, national identification numbers, passwords, or other confidential data to an AI tool. Removing sensitive fields from the final CSV does not remove them from the original files.
 
 <a name="task01"></a>
 
@@ -200,9 +222,14 @@ Follow these steps to initialize the Node.js project and install the dependencie
 
    ### What this prompt does
    Before you build the solution, you need a project workspace with the correct tools and folder structure. With this prompt, IBM Bob creates the project configuration, installs the required libraries, and verifies that the source data files are available.
+
+   The prompt defines the environment, specifies dependencies, identifies the required folder structure, and includes verification instructions. Providing these details reduces ambiguity and helps Bob produce an output that is verifiable.
    
    ### How it works
    Node.js provides the runtime environment that will execute the data-processing scripts. Bob uses the setup instructions in the prompt to create the project files, install dependencies, and prepare the folders that will hold our data pipeline and dashboard components.
+
+   - **csv-parse** reads CSV files and csv-stringify writes CSV output in the Node.js merge script.
+   - **PapaParse** reads the merged CSV in the browser.
 
    ```text
    I need to set up a Node.js data processing and dashboard project in this folder.
@@ -218,7 +245,7 @@ Follow these steps to initialize the Node.js project and install the dependencie
    5. Verify Node.js and npm versions and confirm when everything is ready.
    ```
 
-1. To confirm permission to complete the tasks, click **Approve once** when prompted by Bob, and follow the prompts.
+1. To confirm permission to complete the tasks, click **Approve once** when prompted by Bob, and follow the prompts. If you'd prefer less prompting for permissions, click **Approve for task**.
 
 ### What Bob does
 
@@ -252,6 +279,10 @@ Follow these steps to build and execute the merge script:
 
    ### How it works
    Node.js reads each CSV file, matches related records using shared identifiers such as Customer ID and Sales Representative ID, removes sensitive information that should not appear in reports, and writes the cleaned results into a consolidated output file.
+
+   To match records efficiently, the script loads the customer and sales representative files into JavaScript `Map` objects. A `Map` stores each record under its unique identifier: `CUST_ID` for customers and `SALESREP_ID` for sales representatives. For each order, the script uses the order's `CUST_ID` to retrieve the matching customer record, and then the customer's `SALESREP_ID` to retrieve the sales representative record, without checking the other records.
+
+   The alternative is to search the full customer and sales files for every order, for example with `Array.find()`. That approach checks records one by one until it finds a match, so with 8,333 orders it repeats the search thousands of times, and the work grows as the files grow. With `Map` lookups, each file is read once to build the lookup, and each order then needs only one quick key-based retrieval.
 
    ```text
    Create a Node.js data merge script at scripts/merge.js that joins ORDERS.csv, CUSTOMERS.csv, and SALES.csv into a unified, sanitized CSV file at data/sales-orders-customers.csv.
@@ -443,9 +474,9 @@ Bob makes the following modifications to the application based on the prompt:
 1. Refresh your browser window.
 1. Explore the application. Notice the following elements:
    - Four KPI cards appear below the header.
-   - **Total Orders** displays **8,333**.
-   - **Unique Customers** displays **2931**.
-   - **Active Sales Reps** displays **110**.
+   - **Total Orders**
+   - **Unique Customers**
+   - **Active Sales Reps**
    - **Total Freight Charges** displays the sum of all shipping charges formatted as currency.
 
 The following image shows the executive KPI cards implemented:
