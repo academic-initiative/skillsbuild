@@ -29,7 +29,7 @@ In this lab, you build a modular Python web application that parses historical U
 After completing this lab, you should be able to:
 
 - Use IBM Bob to build a multi-module interactive data dashboard.
-- Interpret dataset characteristics and statistical summaries produced during AI-assisted development
+- Interpret dataset characteristics and statistical summaries produced during AI-assisted development.
 
 ***
 
