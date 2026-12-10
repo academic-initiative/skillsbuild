@@ -712,6 +712,7 @@ Now that you have completed this lab, you should be able to:
 - Parse tabular CSV data in the browser using PapaParse without backend server overhead.
 - Build interactive data visualizers using Chart.js to reveal territory trends, top sales reps, and customer revenue.
 - Implement real-time multi-column search, territory filtering, pagination, and CSV data export in a responsive web interface.
+- Evaluate and refine AI-generated code by checking its output against technical requirements and expected results.
 
 [Back to the top](#top)
 
